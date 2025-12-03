@@ -1,0 +1,119 @@
+Table users{
+  id int [pk]
+  email varchar
+  password varchar
+  name nvarchar
+  role int
+  avatar varchar
+  phone number
+  created_at datetime
+  updated_at datetime
+}
+
+Table Categories{
+  id int [pk]
+  name varchar
+  image text
+}
+
+Table Products{
+  id int [pk]
+  name varchar
+  image text
+  description text // mo ta san pham
+  specification text //lien quan toi tim kiem
+  buyturn int //so luong duoc mua
+  quantity int //so luong trong kho, so luong luon luon>0
+  brand_id int //ma thuong hieu
+  category_id int
+  price int
+  oldprice int
+}
+
+Ref: "Categories"."id" < "Products"."category_id"
+Ref: "Brands"."id" < "Products"."brand_id"
+
+Table Brands{
+  id int [pk]
+  name varchar
+  image text 
+}
+
+Table Feedback{
+  id int [pk]
+  product_id int
+  user_id int
+  star int
+  content text
+  created_at datetime
+  updated_at datetime
+}
+
+Ref: "Feedback"."product_id"<"Products"."id"
+Ref:"Feedback"."user_id"<"users"."id"
+
+Table Orders{
+  id int [pk]
+  user_id int
+  status int
+  note text
+  total int
+  created_at datetime
+  updated_at datetime
+}
+
+Ref:"Orders"."user_id"<"users"."id"
+
+Table Order_details{
+  id int [pk]
+  order_id int
+  product_id int
+  price int
+  quantity int
+  created_at datetime
+  updated_at datetime
+}
+
+Ref: "Order_details"."order_id"<"Orders"."id"
+Ref:"Order_details"."product_id"<"Products"."id"
+
+Table News{
+  id int [pk]
+  title varchar
+  image text
+  content text 
+  created_at datetime
+  updated_at datetime
+}
+
+Ref:"News"."id"<"new_details"."news_id"
+
+Table new_details{
+  id int [pk]
+  product_id int 
+  news_id int
+  created_at datetime
+  updated_at datetime
+}
+
+Ref: "Products"."id"<"new_details"."product_id"
+
+Table Banner{
+  id int [pk]
+  name varchar
+  image text
+  status int
+  created_at datetime
+  updated_at datetime
+}
+
+Table banner_details{
+  id int [pk]
+  product_id int 
+  banner_id int
+  created_at datetime
+  updated_at datetime
+}
+
+Ref:"banner_details"."banner_id"<"Banner"."id"
+Ref:"banner_details"."product_id"<"Products"."id"
